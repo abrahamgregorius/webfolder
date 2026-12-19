@@ -1,5 +1,4 @@
 import { profile } from "../../data/portfolio.js";
-import portrait from "../../assets/profile.webp";
 
 export default function Hero() {
   return (
@@ -29,13 +28,9 @@ export default function Hero() {
           <a href={profile.email}>Email ↗</a>
         </div>
       </div>
-      <img
-        className="pf-portrait"
-        src={portrait}
-        alt="Portrait of Abraham Thio"
-        width="230"
-        height="287"
-      />
+      <div className="pf-portrait pf-portrait-placeholder" role="img" aria-label="Portrait placeholder">
+        <span>Portrait coming soon</span>
+      </div>
     </section>
   );
 }

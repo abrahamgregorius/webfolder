@@ -144,8 +144,15 @@ html {
 .pf-portrait {
   width: 230px;
   aspect-ratio: 4 / 5;
-  object-fit: cover;
   background: var(--image-background);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pf-portrait-placeholder span {
+  font-size: 11px;
+  color: var(--placeholder-text);
 }
 
 /* Section heading */
@@ -349,6 +356,67 @@ html {
 .pf-footer-links a {
   font-size: 12px;
   color: var(--secondary);
+}
+
+/* Sub pages */
+.pf-page-hero {
+  grid-template-columns: 1fr;
+  padding: 60px 0 40px;
+}
+
+.pf-page-hero h1 {
+  max-width: none;
+  font-size: clamp(38px, 5vw, 54px);
+  letter-spacing: -3px;
+}
+
+.pf-page-hero .pf-hero-description {
+  margin-top: 16px;
+}
+
+.pf-page-list {
+  padding-bottom: 56px;
+}
+
+.pf-page-row {
+  display: block;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  transition: transform 0.2s ease;
+}
+
+a.pf-page-row:hover {
+  transform: translateX(8px);
+}
+
+.pf-page-row-name {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.pf-page-row-description {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--body-secondary);
+  line-height: 1.6;
+}
+
+.pf-page-year {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 32px 0 4px;
+}
+
+.pf-page-year:first-child {
+  margin-top: 0;
+}
+
+.pf-experience-entry-details {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 12px;
+  color: var(--body-secondary);
+  line-height: 1.7;
 }
 
 /* Mobile */
