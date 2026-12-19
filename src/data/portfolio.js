@@ -10,7 +10,8 @@ export const projects = {
   featured: {
     category: "CURRENTLY BUILDING",
     name: "Spearhead",
-    description: "The company I am currently building — details coming soon.",
+    description:
+      "A software and IT consulting studio serving domestic and international clients.",
     link: null,
   },
   secondary: [
@@ -85,27 +86,101 @@ export const projects = {
 
 export const experience = [
   {
-    organization: "Spearhead",
-    role: "Founder & Lead Software Developer",
-    period: "2023 — Present",
+    organization: "Spearhead (AG Software Services)",
+    role: "Founder and Lead Software Developer",
+    period: "Aug 2023 — Present",
+    details: [
+      "Founded a software and IT consulting studio serving domestic and international clients (incl. PT Laisindo Anugerah Jaya Abadi and PT Fortrust Education International), handling acquisition, negotiation, and stakeholder management.",
+      "Architect, build, and deploy production-ready corporate websites and full-stack web apps for 10+ projects, owning the full lifecycle from requirements to maintenance.",
+      "Implement technical SEO, GEO, and Core Web Vitals optimization, increasing clients' organic traffic by 60% within 3 months (Google Analytics).",
+    ],
   },
   {
-    organization: "Eventber Pte. Ltd.",
-    role: "Full-stack Developer",
-    period: "2025",
+    organization: "Eventber Pte. Ltd. (Singapore)",
+    role: "Fullstack Developer",
+    period: "Mar 2025 — Jul 2025 · Remote",
+    details: [
+      "Led initial full-stack development of Phonw, a secondhand electronics marketplace across Singapore, Malaysia, and Indonesia, using Laravel, Next.js, and Node.js.",
+      "Advised the CEO directly on architecture, tech stack, and phased roadmap, accelerating MVP launch readiness by 40%.",
+      "Designed core RESTful APIs for multi-currency catalog, device condition grading, and checkout, cutting API latency by 25% while maintaining 99.9% data consistency.",
+    ],
   },
   {
     organization: "Dinas Pendidikan Provinsi Jawa Barat",
-    role: "Contract Frontend Developer",
-    period: "2024",
+    role: "Frontend Developer",
+    period: "May 2024 — Nov 2024 · Contract",
+    details: [
+      "Modernized the JFLS and Beasiswa Afirmasi scholarship portals using Next.js, TypeScript, and Vuexy, serving 50,000+ applicants across West Java.",
+      "Replaced legacy data fetching with Alova.js (caching, deduplication, type-safe REST integration), cutting redundant network payloads by 40% and page load times by 35%.",
+      "Rebuilt multi-step application and document submission flows to be responsive and accessible, lifting form completion rates by 25% during peak registration.",
+    ],
+  },
+  {
+    organization: "PT TenizenCode Indonesia",
+    role: "Lead Software Developer",
+    period: "Jan 2024 — Jun 2024",
+    details: [
+      "Led architecture and development of a cashless canteen and school mini-bank ecosystem for 700+ students and staff, delivering 100% of core modules on schedule.",
+      "Built a self-service student dashboard for cashless payments, balance tracking, and canteen pickup or classroom delivery, cutting peak queue times by 60% and raising daily cashless transactions by 75%.",
+      "Automated inventory deduction and cashier workflows across multiple canteen tenants, reducing stock discrepancies by 40% and speeding up order processing 3x.",
+    ],
   },
 ];
 
-export const achievements = [
-  { name: "LKS Nasional Web Technologies", recognition: "Winner · 2023" },
-  { name: "GDG BwAI", recognition: "1st Place · 2025" },
-  { name: "Garuda Hacks 7.0", recognition: "1st Place · 2025" },
-  { name: "HackHit", recognition: "2nd Place · 2026" },
-  { name: "BINUS Star Tech Scholarship", recognition: "2025" },
-  { name: "BINUS Widia Scholarship", recognition: "2024" },
+export const achievementGroups = [
+  {
+    year: "2026",
+    items: [
+      { name: "Excellence Award — BRICS Industrial Innovation Contest, Low-Altitude Technology", recognition: "Competition" },
+      { name: "1st Place Winner — Garuda Hacks 7.0, Agriculture & Food Systems", recognition: "Competition" },
+      { name: "2nd Place Winner — HackHit, Web Development", recognition: "Competition" },
+      { name: "Chairman — UREEKA BINUS University, 180+ member software engineering community", recognition: "Leadership" },
+      { name: "Mentor of the 2nd Place Winner — LKS Nasional, Web Technologies", recognition: "Mentorship" },
+    ],
+  },
+  {
+    year: "2025",
+    items: [
+      { name: "BINUS University Star Tech Scholarship Awardee — top 0.03% (1 of 5 among 20,000+ students)", recognition: "Scholarship" },
+      { name: "1st Place Winner — Google Developer Group on Campus BwAI Hackathon", recognition: "Competition" },
+      { name: "Mentor of the Gold Medalist & 1st Place Winner — LKS Nasional, Web Technologies", recognition: "Mentorship" },
+    ],
+  },
+  {
+    year: "2024",
+    items: [
+      { name: "BINUS University Widia Scholarship Awardee — Fully Funded Undergraduate, top 0.1% (1 of 9 among 10,000+ students)", recognition: "Scholarship" },
+      { name: "Mentor of the 5th Place National Winner — LKS Nasional, Web Technologies", recognition: "Mentorship" },
+    ],
+  },
+  {
+    year: "2023",
+    items: [
+      { name: "Bronze Medalist — LKS Nasional, Web Technologies", recognition: "Competition" },
+    ],
+  },
+];
+
+export const education = [
+  {
+    institution: "Bina Nusantara University",
+    period: "2024 — Present",
+    detail:
+      "Bachelor's Degree, Computer Science — Concentration: Intelligent Systems (Artificial Intelligence) · GPA 3.78",
+  },
+  {
+    institution: "SMK Negeri 10 Jakarta",
+    period: "2021 — 2024",
+    detail:
+      "Senior Vocational High School, Software Engineering · Second-Best Graduate · Highest TOEIC Score (935)",
+  },
+];
+
+export const skills = [
+  { label: "Languages", items: ["PHP", "JavaScript", "TypeScript", "Python", "Java", "SQL", "Go"] },
+  { label: "Frontend", items: ["React.js", "Next.js", "Vue.js", "Tailwind CSS", "HTML5", "CSS3"] },
+  { label: "Backend", items: ["Laravel", "Node.js", "Express.js", "Spring Boot", "FastAPI", "RESTful APIs"] },
+  { label: "Databases", items: ["MySQL", "PostgreSQL", "Firebase", "Supabase"] },
+  { label: "AI & Automation", items: ["Google Gemini API", "AI Integration", "Workflow Automation", "Android Debug Bridge (ADB)"] },
+  { label: "Infrastructure & Tools", items: ["Linux", "VPS Administration", "Docker", "Git", "GitHub Actions", "CI/CD"] },
 ];

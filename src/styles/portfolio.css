@@ -399,6 +399,18 @@ a.pf-project-row:hover {
   color: var(--secondary);
 }
 
+.pf-skill-entry {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.pf-skill-items {
+  margin: 5px 0 0;
+  font-size: 12px;
+  color: var(--body-secondary);
+  line-height: 1.7;
+}
+
 /* Footer */
 .pf-footer {
   padding: 50px 0 56px;
