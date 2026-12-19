@@ -25,3 +25,6 @@ dist-ssr
 
 # Private CV — do not publish
 cv_abraham.md
+
+# Private implementation specs
+md/
