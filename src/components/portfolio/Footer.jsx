@@ -18,8 +18,6 @@ const columns = [
     heading: "Experience",
     links: [
       { label: "Spearhead", href: "/#work" },
-      { label: "Eventber", href: "/experiences" },
-      { label: "Fortrust", href: "/#experience" },
       { label: "Leadership", href: "/experiences" },
       { label: "Achievements", href: "/achievements" },
     ],

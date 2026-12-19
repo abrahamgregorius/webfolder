@@ -1,19 +1,34 @@
-import { Route, Routes } from 'react-router-dom'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import Home from './pages/Home'
-import Projects from './pages/Projects'
-import Achievements from './pages/Achievements'
-import Experiences from './pages/Experiences'
+
+const Projects = lazy(() => import('./pages/Projects'))
+const Achievements = lazy(() => import('./pages/Achievements'))
+const Experiences = lazy(() => import('./pages/Experiences'))
+
+const routes = {
+  '/projects': Projects,
+  '/achievements': Achievements,
+  '/experiences': Experiences,
+}
+
+function usePath() {
+  const [path, setPath] = useState(window.location.pathname)
+  useEffect(() => {
+    const onPop = () => setPath(window.location.pathname)
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
+  return path
+}
 
 function App() {
+  const path = usePath()
+  const Page = routes[path]
+  if (!Page) return <Home />
   return (
-    <>
-      <Routes>
-        <Route path='/' element={<Home/>}></Route>
-        <Route path='/projects' element={<Projects/>}></Route>
-        <Route path='/achievements' element={<Achievements/>}></Route>
-        <Route path='/experiences' element={<Experiences/>}></Route>
-      </Routes>
-    </>
+    <Suspense fallback={null}>
+      <Page />
+    </Suspense>
   )
 }
 
