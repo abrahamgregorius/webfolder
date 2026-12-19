@@ -2,7 +2,7 @@ export default function About() {
   return (
     <section id="about">
       <h2 className="pf-section-title">A little about me</h2>
-      <div className="pf-about-content">
+      <div className="pf-about-content" data-reveal>
         <p className="pf-about-statement">
           Computer Science student at BINUS University, focused on Intelligent
           Systems and AI.

@@ -1,4 +1,5 @@
 import Page, { PageLink } from "../components/portfolio/Page.jsx";
+import { revealDelay } from "../hooks/useReveal.js";
 
 const projects = [
   { title: "TenizenMart", description: "All-in-one web app for school transactions", link: "" },
@@ -31,8 +32,14 @@ export default function Projects() {
   return (
     <Page title="Projects" description="Selected and recent work.">
       <div className="pf-page-list">
-        {projects.map((item) => (
-          <PageLink key={item.title} href={item.link || null} external>
+        {projects.map((item, index) => (
+          <PageLink
+            key={item.title}
+            href={item.link || null}
+            external
+            data-reveal=""
+            style={revealDelay(index)}
+          >
             <div className="pf-page-row-name">{item.title}</div>
             {item.description ? (
               <div className="pf-page-row-description">{item.description}</div>

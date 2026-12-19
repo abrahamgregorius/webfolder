@@ -2,7 +2,7 @@ import { profile } from "../../data/portfolio.js";
 
 export default function Footer() {
   return (
-    <footer className="pf-footer" id="contact">
+    <footer className="pf-footer" id="contact" data-reveal>
       <h2>Have something in mind?</h2>
       <div className="pf-footer-links">
         <a href={profile.email}>Email</a>

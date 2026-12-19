@@ -1,4 +1,5 @@
 import Page from "../components/portfolio/Page.jsx";
+import { revealDelay } from "../hooks/useReveal.js";
 
 const experiences = [
   {
@@ -87,8 +88,13 @@ export default function Experiences() {
   return (
     <Page title="Experience" description="Past professional experiences.">
       <div className="pf-page-list">
-        {experiences.map((exp) => (
-          <div key={exp.company} className="pf-experience-entry pf-page-row">
+        {experiences.map((exp, index) => (
+          <div
+            key={exp.company}
+            className="pf-experience-entry pf-page-row"
+            data-reveal=""
+            style={revealDelay(index)}
+          >
             <div style={{ display: "flex", justifyContent: "space-between", gap: "16px" }}>
               <h3 className="pf-experience-title">{exp.title}</h3>
               <span className="pf-experience-date">{exp.date}</span>
