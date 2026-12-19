@@ -125,16 +125,27 @@ export const experience = [
       "Automated inventory deduction and cashier workflows across multiple canteen tenants, reducing stock discrepancies by 40% and speeding up order processing 3x.",
     ],
   },
+  {
+    organization: "UREEKA BINUS University",
+    role: "Chairman",
+    period: "Feb 2026 — Present",
+    details: [
+      "Leading a 180+ member competitive software engineering community.",
+      "Overseeing five divisions: Training & Courses, Software Development, Branding & Creative, PR & Partnership, and Human Resources.",
+    ],
+  },
 ];
 
 export const achievementGroups = [
   {
     year: "2026",
     items: [
-      { name: "Excellence Award — BRICS Industrial Innovation Contest, Low-Altitude Technology", recognition: "Competition" },
       { name: "1st Place Winner — Garuda Hacks 7.0, Agriculture & Food Systems", recognition: "Competition" },
+      { name: "1st Place Winner — International Science and Innovation Fair, Technology", recognition: "Competition" },
+      { name: "1st Place Winner — IPB Mathematical Challenge, Infographic Category", recognition: "Competition" },
+      { name: "Excellence Award — BRICS Industrial Innovation Contest, Low-Altitude Technology", recognition: "Competition" },
+      { name: "3rd Place Winner — Techsprint Innovation Cup, Business Model Canvas Category", recognition: "Competition" },
       { name: "2nd Place Winner — HackHit, Web Development", recognition: "Competition" },
-      { name: "Chairman — UREEKA BINUS University, 180+ member software engineering community", recognition: "Leadership" },
       { name: "Mentor of the 2nd Place Winner — LKS Nasional, Web Technologies", recognition: "Mentorship" },
     ],
   },
@@ -143,6 +154,7 @@ export const achievementGroups = [
     items: [
       { name: "BINUS University Star Tech Scholarship Awardee — top 0.03% (1 of 5 among 20,000+ students)", recognition: "Scholarship" },
       { name: "1st Place Winner — Google Developer Group on Campus BwAI Hackathon", recognition: "Competition" },
+      { name: "Top 6 — Compsphere Hackathon 2025, President University", recognition: "Competition" },
       { name: "Mentor of the Gold Medalist & 1st Place Winner — LKS Nasional, Web Technologies", recognition: "Mentorship" },
     ],
   },
@@ -150,13 +162,24 @@ export const achievementGroups = [
     year: "2024",
     items: [
       { name: "BINUS University Widia Scholarship Awardee — Fully Funded Undergraduate, top 0.1% (1 of 9 among 10,000+ students)", recognition: "Scholarship" },
+      { name: "1st Place Winner — Universitas Nasional FTKI Confest, Koding Cepat Competition", recognition: "Competition" },
       { name: "Mentor of the 5th Place National Winner — LKS Nasional, Web Technologies", recognition: "Mentorship" },
+      { name: "Mentor of the 2nd Place Winner — LKS Wilayah Jakarta Timur 2, Web Technologies", recognition: "Mentorship" },
     ],
   },
   {
     year: "2023",
     items: [
+      { name: "Winner — Best Overall & Best Backend Categories, Ayo Bisa Indonesia Competition", recognition: "Competition" },
       { name: "Bronze Medalist — LKS Nasional, Web Technologies", recognition: "Competition" },
+      { name: "1st Place Winner — LKS Provinsi DKI Jakarta, Web Technologies", recognition: "Competition" },
+      { name: "1st Place Winner — LKS Wilayah Jakarta Timur 2, Web Technologies", recognition: "Competition" },
+    ],
+  },
+  {
+    year: "2022",
+    items: [
+      { name: "3rd Place Winner — LKS Wilayah Jakarta Timur 2, Web Technologies", recognition: "Competition" },
     ],
   },
 ];
@@ -166,7 +189,7 @@ export const education = [
     institution: "Bina Nusantara University",
     period: "2024 — Present",
     detail:
-      "Bachelor's Degree, Computer Science — Concentration: Intelligent Systems (Artificial Intelligence) · GPA 3.78",
+      "Bachelor's Degree, Computer Science — Concentration: Intelligent Systems (Artificial Intelligence) · GPA 3.78 · S-Class Member (Excellence Class Program)",
   },
   {
     institution: "SMK Negeri 10 Jakarta",

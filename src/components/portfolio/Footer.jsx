@@ -20,7 +20,7 @@ const columns = [
       { label: "Spearhead", href: "/#work" },
       { label: "Eventber", href: "/experiences" },
       { label: "Fortrust", href: "/#experience" },
-      { label: "Leadership", href: "/achievements" },
+      { label: "Leadership", href: "/experiences" },
       { label: "Achievements", href: "/achievements" },
     ],
   },
