@@ -25,8 +25,8 @@ export default function Home() {
           <Education />
           <Skills />
         </main>
-        <Footer />
       </div>
+      <Footer />
     </div>
   );
 }

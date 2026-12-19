@@ -17,8 +17,8 @@ export default function Page({ title, description, children }) {
           </section>
           {children}
         </main>
-        <Footer />
       </div>
+      <Footer />
     </div>
   );
 }
