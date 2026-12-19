@@ -1,5 +1,6 @@
 import Page, { PageLink } from "../components/portfolio/Page.jsx";
 import { revealDelay } from "../hooks/useReveal.js";
+import { projects as homeProjects } from "../data/portfolio.js";
 
 const projects = [
   { title: "TenizenMart", description: "All-in-one web app for school transactions", link: "" },
@@ -28,11 +29,18 @@ const projects = [
   { title: "WhatsAuto", description: "Automating Whatsapp tasks and functions with a bot", link: "https://github.com/abrahamgregorius/whatsappAutomation" },
 ];
 
+// Curated repos from the homepage, shown first. Skips ones already listed above.
+const curated = homeProjects.secondary
+  .filter((p) => !projects.some((existing) => existing.title === p.name))
+  .map((p) => ({ title: p.name, description: p.description, link: p.link }));
+
+const allProjects = [...curated, ...projects];
+
 export default function Projects() {
   return (
     <Page title="Projects" description="Selected and recent work.">
       <div className="pf-page-list">
-        {projects.map((item, index) => (
+        {allProjects.map((item, index) => (
           <PageLink
             key={item.title}
             href={item.link || null}
