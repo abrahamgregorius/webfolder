@@ -83,7 +83,16 @@ export default function Footer() {
           </div>
         </div>
 
-        <p className="pf-footer-wordmark">abraham</p>
+        <svg
+          className="pf-footer-wordmark"
+          viewBox="0 -65 1005 327"
+          role="img"
+          aria-label="abraham"
+        >
+          <text x="0" y="196" textLength="1000" lengthAdjust="spacingAndGlyphs">
+            abraham
+          </text>
+        </svg>
 
         <div className="pf-footer-bottom">
           <span>Building things that matter.</span>

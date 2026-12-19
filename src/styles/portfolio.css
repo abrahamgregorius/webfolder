@@ -513,13 +513,17 @@ a.pf-project-row:hover {
 
 .pf-footer-wordmark {
   margin: 0;
-  /* Calibrated: text width ≈ 3.72 × font-size; target ≈ 95% of container width */
-  font-size: min(calc(25.5vw - 16px), 250px);
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: #171717;
+}
+
+.pf-footer-wordmark text {
+  font-family: "Inter", sans-serif;
+  font-size: 269px;
   font-weight: 600;
-  line-height: 0.95;
   letter-spacing: -0.075em;
-  color: #171717;
-  white-space: nowrap;
 }
 
 .pf-footer-bottom {
