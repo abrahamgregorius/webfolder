@@ -54,8 +54,10 @@ html {
   margin: 0 auto;
 }
 
-.portfolio section {
-  padding: 48px 0;
+.portfolio main section:not(.pf-hero) {
+  min-height: 0;
+  display: block;
+  padding: 40px 0;
   border-top: 1px solid var(--border);
 }
 
@@ -90,7 +92,7 @@ html {
   grid-template-columns: 1fr 230px;
   align-items: center;
   gap: 72px;
-  padding: 110px 0 120px;
+  padding: 70px 0 80px;
 }
 
 .pf-location {
@@ -110,9 +112,9 @@ html {
 }
 
 .pf-hero h1 {
-  max-width: 650px;
+  max-width: 700px;
   margin: 0;
-  font-size: clamp(48px, 7vw, 76px);
+  font-size: clamp(48px, 7vw, 68px);
   line-height: 1.04;
   letter-spacing: -5px;
   font-weight: 600;
@@ -325,7 +327,7 @@ html {
 
 /* Footer */
 .pf-footer {
-  padding: 65px 0 75px;
+  padding: 50px 0 56px;
   border-top: 1px solid var(--border);
   display: flex;
   align-items: center;
@@ -370,7 +372,7 @@ html {
   .pf-hero {
     grid-template-columns: 1fr;
     gap: 35px;
-    padding: 75px 0;
+    padding: 56px 0;
   }
 
   .pf-hero h1 {
