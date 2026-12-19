@@ -296,6 +296,18 @@ html {
   color: var(--placeholder-text);
 }
 
+.pf-spearhead-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pf-spearhead-wordmark {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--foreground);
+}
+
 .pf-featured-category {
   font-size: 11px;
   color: var(--secondary);

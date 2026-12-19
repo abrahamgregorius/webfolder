@@ -1,5 +1,6 @@
 import { projects } from "../../data/portfolio.js";
 import { revealDelay } from "../../hooks/useReveal.js";
+import SpearheadLogo from "./SpearheadLogo.jsx";
 
 export default function SelectedWork() {
   const { featured, secondary } = projects;
@@ -15,7 +16,7 @@ export default function SelectedWork() {
 
       <article className="pf-featured" data-reveal style={revealDelay(1)}>
         <div className="pf-featured-image">
-          <span className="pf-featured-placeholder">Product preview coming soon</span>
+          <SpearheadLogo size={44} />
         </div>
         <div>
           <p className="pf-featured-category">{featured.category}</p>
