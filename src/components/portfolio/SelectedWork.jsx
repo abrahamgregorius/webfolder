@@ -24,21 +24,34 @@ export default function SelectedWork() {
       </article>
 
       <div className="pf-project-list">
-        {secondary.map((project) => (
-          <a
-            key={project.name}
-            className="pf-project-row"
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span className="pf-project-row-name">{project.name}</span>
-            <span className="pf-project-row-description">{project.description}</span>
-            <span className="pf-project-row-category">
-              {project.category} ↗
-            </span>
-          </a>
-        ))}
+        {secondary.map((project) => {
+          const content = (
+            <>
+              <span className="pf-project-row-name">{project.name}</span>
+              <span className="pf-project-row-description">
+                {project.description}
+              </span>
+              <span className="pf-project-row-category">
+                {project.category} {project.link ? "↗" : ""}
+              </span>
+            </>
+          );
+          return project.link ? (
+            <a
+              key={project.name}
+              className="pf-project-row"
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {content}
+            </a>
+          ) : (
+            <div key={project.name} className="pf-project-row">
+              {content}
+            </div>
+          );
+        })}
       </div>
     </section>
   );

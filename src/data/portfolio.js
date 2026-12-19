@@ -8,26 +8,77 @@ export const profile = {
 
 export const projects = {
   featured: {
-    category: "INDEPENDENT PRODUCT · IN DEVELOPMENT",
+    category: "CURRENTLY BUILDING",
     name: "Spearhead",
-    description:
-      "An agentic AI marketing manager that helps businesses understand advertising performance and move from insights to action.",
+    description: "The company I am currently building — details coming soon.",
     link: null,
   },
   secondary: [
     {
       name: "LaperBang",
       description:
-        "A discovery platform connecting customers with mobile street food vendors.",
+        "iOS street-food ordering app — discover nearby vendors on a map, a proxy runner delivers your order.",
       category: "Product",
-      link: "https://github.com/abrahamgregorius",
+      link: "https://github.com/abrahamgregorius/laperbang_swift",
     },
     {
-      name: "UG-DSF Research",
+      name: "Harvey",
       description:
-        "Uncertainty-aware dual-stream fusion for facial expression recognition.",
-      category: "Research",
-      link: "https://github.com/abrahamgregorius",
+        "Water allocation platform with maps, field management, and analytics for irrigation.",
+      category: "Project",
+      link: "https://devpost.com/software/harvey-3kjioh",
+    },
+    {
+      name: "TBNow",
+      description:
+        "AI-powered tuberculosis diagnosis app for healthcare workers — clinical chat, records, X-ray analysis.",
+      category: "Project",
+      link: "https://github.com/abrahamgregorius/tbnow",
+    },
+    {
+      name: "Hydrovates",
+      description: "Real-time flood early-warning progressive web app.",
+      category: "Project",
+      link: "https://github.com/abrahamgregorius/hydrovates",
+    },
+    {
+      name: "Ajarin",
+      description:
+        "Online learning platform with classes, videos, articles, rankings, and subscriptions.",
+      category: "Project",
+      link: "https://github.com/abrahamgregorius/ajarin",
+    },
+    {
+      name: "PathWise Atlas",
+      description:
+        "Compares 10 countries for studying, working, and settling abroad — jobs, tuition, visas, living costs.",
+      category: "Project",
+      link: "https://github.com/abrahamgregorius/pathwise",
+    },
+    {
+      name: "Sikopet",
+      description: "Integrated finance management system for cooperatives.",
+      category: "Project",
+      link: "https://github.com/abrahamgregorius/sikopet",
+    },
+    {
+      name: "FIDE",
+      description:
+        "Learning platform that explains the Catholic faith in simple words, with a personal dashboard.",
+      category: "Project",
+      link: "https://github.com/abrahamgregorius/fide",
+    },
+    {
+      name: "JFLS Hub v3",
+      description: "Jabar Future Leaders Scholarship portal.",
+      category: "Project",
+      link: null,
+    },
+    {
+      name: "TenizenMart",
+      description: "All-in-one web app for school transactions.",
+      category: "Project",
+      link: null,
     },
   ],
 };

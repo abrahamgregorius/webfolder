@@ -4,10 +4,6 @@ export default function Hero() {
   return (
     <section className="pf-hero" style={{ borderTop: "none" }}>
       <div>
-        <p className="pf-location">
-          <span className="pf-location-dot" aria-hidden="true"></span>
-          {profile.location}
-        </p>
         <h1>
           Building software.
           <br />
