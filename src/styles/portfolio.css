@@ -272,8 +272,10 @@ html {
 }
 
 .pf-featured-image {
-  aspect-ratio: 1.55;
+  aspect-ratio: 1.5;
   background: var(--image-background);
+  border-radius: 0.8rem;
+  padding: 24px;
   overflow: hidden;
   display: flex;
   align-items: center;
