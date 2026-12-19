@@ -4,6 +4,9 @@ import { useEffect } from "react";
  * Reveals every element marked with `data-reveal` the first time it
  * scrolls into view. Call once per page. Elements already in view on
  * load reveal immediately (with their stagger delay).
+ *
+ * Once the reveal transition finishes, the `data-reveal` attribute is
+ * removed so the element's own hover/click transitions run untouched.
  */
 export default function useReveal() {
   useEffect(() => {
@@ -12,8 +15,20 @@ export default function useReveal() {
     );
     if (!els.length) return undefined;
 
+    const clearReveal = (el) => {
+      el.classList.add("pf-visible");
+      el.addEventListener("transitionend", () => el.removeAttribute("data-reveal"), {
+        once: true,
+      });
+      // Fallback in case transitionend never fires (hidden tab, etc.)
+      setTimeout(() => el.removeAttribute("data-reveal"), 1200);
+    };
+
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      els.forEach((el) => el.classList.add("pf-visible"));
+      els.forEach((el) => {
+        el.classList.add("pf-visible");
+        el.removeAttribute("data-reveal");
+      });
       return undefined;
     }
 
@@ -21,7 +36,7 @@ export default function useReveal() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("pf-visible");
+            clearReveal(entry.target);
             observer.unobserve(entry.target);
           }
         });
