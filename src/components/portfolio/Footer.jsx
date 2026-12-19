@@ -32,15 +32,6 @@ const columns = [
       { label: "Email", href: profile.email },
     ],
   },
-  {
-    heading: "Background",
-    links: [
-      { label: "Computer Science", href: "/#education" },
-      { label: "Intelligent Systems", href: "/#skills" },
-      { label: "BINUS University", href: "/#education" },
-      { label: "Jakarta, Indonesia", href: null },
-    ],
-  },
 ];
 
 export default function Footer() {

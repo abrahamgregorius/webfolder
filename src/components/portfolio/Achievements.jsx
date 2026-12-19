@@ -24,6 +24,9 @@ export default function Achievements() {
             </div>
           ))}
       </div>
+      <a className="pf-section-more" href="/achievements">
+        View all achievements <span aria-hidden="true">&rarr;</span>
+      </a>
     </section>
   );
 }

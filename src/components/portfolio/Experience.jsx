@@ -23,6 +23,9 @@ export default function Experience() {
           </div>
         ))}
       </div>
+      <a className="pf-section-more" href="/experiences">
+        View all experiences <span aria-hidden="true">&rarr;</span>
+      </a>
     </section>
   );
 }

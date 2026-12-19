@@ -359,6 +359,23 @@ a.pf-project-row:hover {
   gap: 0 50px;
 }
 
+.pf-section-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 22px;
+  font-size: 13px;
+  color: var(--secondary);
+}
+
+.pf-section-more span {
+  transition: transform 0.25s var(--ease-out);
+}
+
+.pf-section-more:hover span {
+  transform: translateX(3px);
+}
+
 .pf-experience-entry {
   padding: 15px 0;
   border-bottom: 1px solid var(--border);
@@ -421,24 +438,18 @@ a.pf-project-row:hover {
 
 .pf-footer-navigation {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
   min-height: 560px;
 }
 
 .pf-footer-heading {
   margin: 0;
-  width: 100%;
-  min-height: 34px;
-  display: flex;
-  align-items: center;
-  padding: 0 10px;
-  background: #171717;
-  color: #fafaf8;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.015em;
+  color: var(--secondary);
 }
 
 .pf-footer-links {
