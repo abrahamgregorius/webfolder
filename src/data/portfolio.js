@@ -134,6 +134,16 @@ export const experience = [
       "Automated inventory deduction and cashier workflows across multiple canteen tenants, reducing stock discrepancies by 40% and speeding up order processing 3x.",
     ],
   },
+  {
+    organization: "PT Solusi Intek Indonesia",
+    role: "Software Developer",
+    period: "Oct 2022 — Mar 2023",
+    details: [
+      "Programming and debugging software.",
+      "Collaborating with developers and managers.",
+      "Conducting project analysis and breakdown.",
+    ],
+  },
 ];
 
 export const achievementGroups = [
