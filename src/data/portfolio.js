@@ -146,7 +146,11 @@ export const achievementGroups = [
       { name: "Excellence Award — BRICS Industrial Innovation Contest, Low-Altitude Technology", recognition: "Competition" },
       { name: "3rd Place Winner — Techsprint Innovation Cup, Business Model Canvas Category", recognition: "Competition" },
       { name: "2nd Place Winner — HackHit, Web Development", recognition: "Competition" },
-      { name: "Mentor of the 2nd Place Winner — LKS Nasional, Web Technologies", recognition: "Mentorship" },
+      { name: "2nd Ranked Finalist — Compfest UI, BizzIT Business IT Case", recognition: "Competition" },
+      { name: "Mentor of the Silver Medalist & 2nd Place Winner — LKS Nasional, Web Technologies", recognition: "Mentorship" },
+      { name: "Mentor of the 1st Place Winner — LKS Provinsi DKI Jakarta, Web Technologies", recognition: "Mentorship" },
+      { name: "Mentor of the 1st Place Winner — LKS Wilayah Jakarta Timur 2, Web Technologies", recognition: "Mentorship" },
+      { name: "Mentor of the 3rd Place Winner — LKS Wilayah Jakarta Timur 2, Web Technologies", recognition: "Mentorship" },
     ],
   },
   {
@@ -156,6 +160,7 @@ export const achievementGroups = [
       { name: "1st Place Winner — Google Developer Group on Campus BwAI Hackathon", recognition: "Competition" },
       { name: "Top 6 — Compsphere Hackathon 2025, President University", recognition: "Competition" },
       { name: "Mentor of the Gold Medalist & 1st Place Winner — LKS Nasional, Web Technologies", recognition: "Mentorship" },
+      { name: "Mentor of the 2nd Place Winner — LKS Wilayah Jakarta Timur 2, Web Technologies", recognition: "Mentorship" },
     ],
   },
   {
