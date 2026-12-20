@@ -32,8 +32,15 @@ export default function Hero() {
           <a href={profile.email}>Email ↗</a>
         </div>
       </div>
-      <div className="pf-portrait pf-portrait-placeholder" role="img" aria-label="Portrait placeholder">
-        <span>Portrait coming soon</span>
+      <div className="pf-portrait">
+        <img
+          src="/portrait.webp"
+          alt="Portrait of Abraham Thio"
+          width="460"
+          height="575"
+          decoding="async"
+          fetchpriority="high"
+        />
       </div>
     </section>
   );

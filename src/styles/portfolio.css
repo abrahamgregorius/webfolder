@@ -260,6 +260,13 @@ html.lenis {
   justify-content: center;
 }
 
+.pf-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 .pf-portrait-placeholder span {
   font-size: 11px;
   color: var(--placeholder-text);
