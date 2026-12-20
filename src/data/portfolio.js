@@ -184,6 +184,19 @@ export const achievementGroups = [
   },
 ];
 
+export const homeAchievements = [
+  { name: "1st Place Winner — Garuda Hacks 7.0, Agriculture & Food Systems", year: "2026" },
+  { name: "1st Place Winner — International Science and Innovation Fair, Technology", year: "2026" },
+  { name: "1st Place Winner — IPB Mathematical Challenge, Infographic Category", year: "2026" },
+  { name: "BINUS University Widia Scholarship Awardee — Fully Funded Undergraduate, top 0.1% (1 of 9 among 10,000+ students)", year: "2024" },
+  { name: "BINUS University Star Tech Scholarship Awardee — top 0.03% (1 of 5 among 20,000+ students)", year: "2025" },
+  { name: "Bronze Medalist — LKS Nasional, Web Technologies", year: "2023" },
+];
+
+export const moreAchievementCount =
+  achievementGroups.reduce((sum, group) => sum + group.items.length, 0) -
+  homeAchievements.length;
+
 export const education = [
   {
     institution: "Bina Nusantara University",
