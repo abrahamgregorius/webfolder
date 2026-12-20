@@ -5,7 +5,18 @@ export default function Hero() {
     <section className="pf-hero" style={{ borderTop: "none" }}>
       <div>
         <h1>
-          Hi <span aria-hidden="true">👋</span>, I&rsquo;m Abraham.
+          Hi{" "}
+          <img
+            src="/waving-hand.png"
+            alt=""
+            aria-hidden="true"
+            width="96"
+            height="96"
+            className="pf-wave"
+            decoding="async"
+            fetchpriority="high"
+          />
+          , I&rsquo;m Abraham.
         </h1>
         <p className="pf-hero-description">
           A software engineer and product builder interested in applied AI,

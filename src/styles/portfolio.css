@@ -217,6 +217,13 @@ html.lenis {
   font-weight: 600;
 }
 
+.pf-wave {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.08em;
+}
+
 .pf-hero-description {
   max-width: 450px;
   margin-top: 26px;
