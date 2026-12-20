@@ -20,7 +20,14 @@ export default async function handler(req, res) {
   try {
     if (req.method === "GET") {
       if (action === "list") {
-        const files = await ghList(token, "content/blog");
+        let files;
+        try {
+          files = await ghList(token, "content/blog");
+        } catch (error) {
+          // Missing folder = no posts yet (e.g. fresh repo before first post)
+          if (/not found/i.test(error.message)) files = [];
+          else throw error;
+        }
         const posts = [];
         for (const file of files) {
           if (file.type !== "file" || !file.name.endsWith(".md")) continue;
