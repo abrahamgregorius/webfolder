@@ -344,10 +344,6 @@ html {
   color: var(--foreground);
 }
 
-.pf-featured-image .pf-spearhead-wordmark {
-  color: #ffffff;
-}
-
 .pf-featured-category {
   font-size: 11px;
   color: var(--secondary);

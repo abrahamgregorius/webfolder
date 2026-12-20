@@ -16,7 +16,7 @@ export default function SpearheadLogo({ size = 22, wordmark = "spearhead" }) {
       {wordmark !== null && (
         <span
           className="pf-spearhead-wordmark"
-          style={{ fontSize: `${Math.round(size * (15 / 22))}px` }}
+          style={{ fontSize: `${Math.round(size * (15 / 22))}px`, color: "#ffffff" }}
         >
           {wordmark}
         </span>
