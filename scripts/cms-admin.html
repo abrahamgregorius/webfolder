@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Blog CMS</title>
+<style>
+  :root {
+    --bg: #fafaf8;
+    --fg: #171717;
+    --muted: #6f6f6a;
+    --border: #e9e9e5;
+    --accent: #2457e6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 28px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 5;
+  }
+  header h1 { margin: 0; font-size: 16px; font-weight: 600; }
+  main { max-width: 860px; margin: 0 auto; padding: 28px 20px 80px; }
+  button, .btn {
+    font: inherit;
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--fg);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+  }
+  button:hover, .btn:hover { border-color: var(--accent); color: var(--accent); }
+  button.primary { background: var(--fg); border-color: var(--fg); color: #fff; font-weight: 600; }
+  button.primary:hover { background: #333; color: #fff; }
+  button.danger:hover { border-color: #c22; color: #c22; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  input[type="text"], input[type="date"], textarea {
+    font: inherit;
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--fg);
+  }
+  textarea { resize: vertical; }
+  input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+  label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin: 18px 0 6px; }
+  /* list */
+  .post-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 4px;
+    border-bottom: 1px solid var(--border);
+  }
+  .post-item .info { flex: 1; min-width: 0; }
+  .post-item .title { font-weight: 600; font-size: 15px; }
+  .post-item .meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #f3efe0;
+    color: #8a6d1a;
+  }
+  .badge.published { background: #e3f0e5; color: #257a35; }
+  .empty { color: var(--muted); padding: 40px 0; text-align: center; }
+  /* editor */
+  .editor-top { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; }
+  .slug-hint { font-size: 12px; color: var(--muted); margin-top: 5px; }
+  .slug-hint code { background: #fff; padding: 2px 6px; border-radius: 5px; border: 1px solid var(--border); }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .check-row { display: flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 13px; }
+  .check-row input { width: auto; }
+  .mode-tabs { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .mode-tabs button { border: none; border-radius: 0; padding: 7px 14px; background: #fff; }
+  .mode-tabs button.active { background: var(--fg); color: #fff; }
+  #bodyEditor { min-height: 420px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; line-height: 1.7; }
+  #preview {
+    min-height: 420px;
+    padding: 18px 20px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    line-height: 1.75;
+    display: none;
+  }
+  #preview h1, #preview h2, #preview h3 { margin: 22px 0 8px; }
+  #preview h1:first-child, #preview h2:first-child, #preview h3:first-child { margin-top: 0; }
+  #preview pre { background: var(--fg); color: #fafaf8; padding: 14px 16px; border-radius: 8px; overflow-x: auto; }
+  #preview code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12.5px; }
+  #preview p code, #preview li code { background: #f1f1ed; padding: 1px 5px; border-radius: 4px; color: var(--fg); }
+  #preview img { max-width: 100%; border-radius: 8px; }
+  #preview blockquote { margin: 14px 0; padding-left: 14px; border-left: 2px solid var(--fg); color: var(--muted); }
+  .cover-preview { margin-top: 8px; display: none; }
+  .cover-preview img { max-width: 320px; border-radius: 8px; border: 1px solid var(--border); }
+  /* toast */
+  #toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--fg);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    transition: transform 0.25s ease;
+    z-index: 20;
+  }
+  #toast.show { transform: translateX(-50%) translateY(0); }
+  @media (max-width: 600px) {
+    .two-col { grid-template-columns: 1fr; }
+    header { padding: 14px 16px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Blog CMS</h1>
+  <div class="row">
+    <a class="btn" href="/" target="_blank" rel="noreferrer">View site</a>
+    <button class="primary" id="newBtn">New post</button>
+  </div>
+</header>
+<main id="app"></main>
+<div id="toast"></div>
+
+<script>
+"use strict";
+
+const app = document.getElementById("app");
+const toastEl = document.getElementById("toast");
+let toastTimer;
+function toast(message) {
+  toastEl.textContent = message;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+}
+
+async function api(path, options) {
+  const res = await fetch(path, options);
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || "Request failed");
+  return data;
+}
+
+let state = { view: "list", slug: null, dirty: false };
+
+window.addEventListener("beforeunload", (event) => {
+  if (state.dirty) {
+    event.preventDefault();
+    event.returnValue = "";
+  }
+});
+
+/* ---------- markdown preview (small renderer) ---------- */
+function escapeHtml(text) {
+  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function inline(text) {
+  return text
+    .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, '<img src="$2" alt="$1" />')
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>')
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+}
+function renderPreview(md) {
+  const blocks = md.split(/(?:\r?\n){2,}/);
+  let html = "";
+  let inList = null;
+  const closeList = () => {
+    if (inList) { html += inList === "ul" ? "</ul>" : "</ol>"; inList = null; }
+  };
+  for (const raw of blocks) {
+    const block = raw.trim();
+    if (!block) continue;
+    const fence = /^```(\w*)\n([\s\S]*?)```$/.exec(block);
+    if (fence) {
+      closeList();
+      html += `<pre><code>${escapeHtml(fence[2])}</code></pre>`;
+      continue;
+    }
+    const heading = /^(#{1,3})\s+(.*)$/.exec(block);
+    if (heading) {
+      closeList();
+      const level = heading[1].length;
+      html += `<h${level}>${inline(escapeHtml(heading[2]))}</h${level}>`;
+      continue;
+    }
+    if (/^>\s?/.test(block)) {
+      closeList();
+      html += `<blockquote>${inline(escapeHtml(block.replace(/^>\s?/gm, "")))}</blockquote>`;
+      continue;
+    }
+    const lines = block.split("\n");
+    if (lines.every((l) => /^\s*[-*]\s+/.test(l))) {
+      if (inList !== "ul") { closeList(); html += "<ul>"; inList = "ul"; }
+      lines.forEach((l) => { html += `<li>${inline(escapeHtml(l.replace(/^\s*[-*]\s+/, "")))}</li>`; });
+      continue;
+    }
+    if (lines.every((l) => /^\s*\d+[.)]\s+/.test(l))) {
+      if (inList !== "ol") { closeList(); html += "<ol>"; inList = "ol"; }
+      lines.forEach((l) => { html += `<li>${inline(escapeHtml(l.replace(/^\s*\d+[.)]\s+/, "")))}</li>`; });
+      continue;
+    }
+    closeList();
+    html += `<p>${inline(escapeHtml(block)).replace(/\n/g, "<br />")}</p>`;
+  }
+  closeList();
+  return html;
+}
+
+/* ---------- list view ---------- */
+async function showList() {
+  state = { view: "list", slug: null, dirty: false };
+  let posts = [];
+  try {
+    posts = await api("/api/posts");
+  } catch (error) {
+    app.innerHTML = `<p class="empty">Could not load posts: ${escapeHtml(error.message)}</p>`;
+    return;
+  }
+  app.innerHTML = `
+    <input type="text" id="search" placeholder="Search posts..." style="max-width:320px" />
+    <div id="postList"></div>
+  `;
+  const list = document.getElementById("postList");
+  const render = () => {
+    const query = document.getElementById("search").value.toLowerCase();
+    const visible = posts.filter(
+      (p) => p.title.toLowerCase().includes(query) || p.tags.toLowerCase().includes(query)
+    );
+    list.innerHTML = visible.length
+      ? visible
+          .map(
+            (p) => `
+        <div class="post-item">
+          <div class="info">
+            <div class="title">${escapeHtml(p.title)}</div>
+            <div class="meta">${escapeHtml(p.date)} · ${escapeHtml(p.tags || "no tags")}</div>
+          </div>
+          <span class="badge ${p.draft ? "" : "published"}">${p.draft ? "Draft" : "Live"}</span>
+          <button data-edit="${p.slug}">Edit</button>
+          <button class="danger" data-delete="${p.slug}" data-name="${escapeHtml(p.title)}">Delete</button>
+        </div>`
+          )
+          .join("")
+      : '<p class="empty">No posts. Click "New post" to write one.</p>';
+    list.querySelectorAll("[data-edit]").forEach((btn) =>
+      btn.addEventListener("click", () => showEditor(btn.dataset.edit))
+    );
+    list.querySelectorAll("[data-delete]").forEach((btn) =>
+      btn.addEventListener("click", async () => {
+        if (!confirm(`Delete "${btn.dataset.name}"? This cannot be undone.`)) return;
+        await api("/api/delete", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ slug: btn.dataset.delete }),
+        });
+        toast("Post deleted");
+        showList();
+      })
+    );
+  };
+  document.getElementById("search").addEventListener("input", render);
+  render();
+}
+
+/* ---------- editor view ---------- */
+async function showEditor(slug) {
+  state = { view: "editor", slug, dirty: false };
+  let post = {
+    slug: "", title: "", date: new Date().toISOString().slice(0, 10),
+    description: "", tags: "", draft: false, cover: "", body: "",
+  };
+  if (slug) {
+    try {
+      post = await api(`/api/post?slug=${encodeURIComponent(slug)}`);
+    } catch (error) {
+      toast(`Could not load post: ${error.message}`);
+      showList();
+      return;
+    }
+  }
+  const savedSlug = post.slug || "";
+  const coverUrl = () => (document.getElementById("cover").value || "").trim();
+
+  app.innerHTML = `
+    <div class="editor-top">
+      <button id="backBtn">&larr; All posts</button>
+      <div class="mode-tabs" style="margin-left:auto">
+        <button id="tabEdit" class="active">Write</button>
+        <button id="tabPreview">Preview</button>
+      </div>
+    </div>
+
+    <label for="title">Title</label>
+    <input type="text" id="title" value="${escapeHtml(post.title)}" placeholder="Post title" />
+
+    <div class="two-col">
+      <div>
+        <label for="date">Date</label>
+        <input type="date" id="date" value="${escapeHtml(post.date)}" />
+      </div>
+      <div>
+        <label for="tags">Tags <span style="font-weight:400">(comma separated)</span></label>
+        <input type="text" id="tags" value="${escapeHtml(post.tags)}" placeholder="ai, web" />
+      </div>
+    </div>
+
+    <label for="description">Description</label>
+    <textarea id="description" rows="2" placeholder="Short summary shown on the blog index">${escapeHtml(post.description)}</textarea>
+
+    <label for="cover">Cover image URL <span style="font-weight:400">(optional)</span></label>
+    <div class="row">
+      <input type="text" id="cover" value="${escapeHtml(post.cover)}" placeholder="/blog/my-image.webp" style="flex:1;min-width:220px" />
+      <button id="uploadCoverBtn">Upload</button>
+      <input type="file" id="coverFile" accept="image/*" hidden />
+    </div>
+    <div class="cover-preview" id="coverPreview"><img alt="Cover preview" /></div>
+
+    <div class="check-row">
+      <input type="checkbox" id="draft" ${post.draft ? "checked" : ""} />
+      <label for="draft" style="margin:0">Draft (hidden from the live blog)</label>
+    </div>
+
+    <label for="bodyEditor">Body (markdown)</label>
+    <div class="row" style="margin:-2px 0 8px">
+      <button id="insertImageBtn">Insert image</button>
+      <input type="file" id="bodyFile" accept="image/*" hidden />
+      <span class="slug-hint">URL will be <code id="slugHint"></code></span>
+    </div>
+    <textarea id="bodyEditor" placeholder="Write your post in markdown...">${escapeHtml(post.body)}</textarea>
+    <div id="preview"></div>
+
+    <div class="row" style="margin-top:22px">
+      <button class="primary" id="saveBtn">${slug ? "Save" : "Create post"}</button>
+      ${slug ? '<button class="danger" id="deleteBtn">Delete</button>' : ""}
+      <span class="slug-hint" id="dirtyHint" style="margin-left:auto"></span>
+    </div>
+  `;
+
+  const $ = (id) => document.getElementById(id);
+  const updateSlugHint = () => {
+    const value = $("title").value.trim();
+    $("slugHint").textContent = "/blog/" + (
+      savedSlug && value === post.title ? savedSlug
+        : value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "untitled"
+    );
+  };
+  updateSlugHint();
+
+  const markDirty = () => {
+    if (!state.dirty) {
+      state.dirty = true;
+      $("dirtyHint").textContent = "Unsaved changes";
+    }
+  };
+  ["title", "date", "tags", "description", "cover", "bodyEditor", "draft"].forEach((id) =>
+    $(id).addEventListener("input", () => {
+      markDirty();
+      if (id === "title") updateSlugHint();
+      if (id === "cover") updateCoverPreview();
+    })
+  );
+
+  function updateCoverPreview() {
+    const url = coverUrl();
+    const box = $("coverPreview");
+    if (url) {
+      box.style.display = "block";
+      box.querySelector("img").src = url;
+    } else {
+      box.style.display = "none";
+    }
+  }
+  updateCoverPreview();
+
+  function uploadImage(file, after) {
+    const data = new FormData();
+    data.append("file", file);
+    toast("Uploading...");
+    api("/api/upload", { method: "POST", body: data })
+      .then((result) => {
+        toast(`Uploaded: ${result.url}`);
+        after(result.url);
+      })
+      .catch((error) => toast(`Upload failed: ${error.message}`));
+  }
+
+  $("uploadCoverBtn").addEventListener("click", () => $("coverFile").click());
+  $("coverFile").addEventListener("change", (event) => {
+    if (event.target.files[0]) {
+      uploadImage(event.target.files[0], (url) => {
+        $("cover").value = url;
+        updateCoverPreview();
+        markDirty();
+      });
+    }
+  });
+
+  $("insertImageBtn").addEventListener("click", () => $("bodyFile").click());
+  $("bodyFile").addEventListener("change", (event) => {
+    if (!event.target.files[0]) return;
+    uploadImage(event.target.files[0], (url) => {
+      const field = $("bodyEditor");
+      const cursor = field.selectionStart || field.value.length;
+      const name = event.target.files[0].name.replace(/\.[^.]+$/, "");
+      const snippet = `\n![${name}](${url})\n`;
+      field.value = field.value.slice(0, cursor) + snippet + field.value.slice(cursor);
+      markDirty();
+      if ($("tabPreview").classList.contains("active")) {
+        $("preview").innerHTML = renderPreview(field.value);
+      }
+    });
+  });
+
+  $("tabEdit").addEventListener("click", () => {
+    $("tabEdit").classList.add("active");
+    $("tabPreview").classList.remove("active");
+    $("bodyEditor").style.display = "block";
+    $("preview").style.display = "none";
+  });
+  $("tabPreview").addEventListener("click", () => {
+    $("tabPreview").classList.add("active");
+    $("tabEdit").classList.remove("active");
+    $("preview").style.display = "block";
+    $("bodyEditor").style.display = "none";
+    $("preview").innerHTML = renderPreview($("bodyEditor").value);
+  });
+
+  $("backBtn").addEventListener("click", () => {
+    if (state.dirty && !confirm("Discard unsaved changes?")) return;
+    showList();
+  });
+
+  $("saveBtn").addEventListener("click", async () => {
+    const title = $("title").value.trim();
+    if (!title) return toast("Title is required");
+    const payload = {
+      originalSlug: savedSlug || null,
+      title,
+      date: $("date").value,
+      description: $("description").value.trim(),
+      tags: $("tags").value.trim(),
+      draft: $("draft").checked,
+      cover: coverUrl(),
+      body: $("bodyEditor").value,
+    };
+    try {
+      const result = await api("/api/save", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      state.dirty = false;
+      toast(`Saved. URL: /blog/${result.slug}`);
+      setTimeout(() => { window.location.hash = ""; showEditor(result.slug); }, 400);
+    } catch (error) {
+      toast(`Save failed: ${error.message}`);
+    }
+  });
+
+  const deleteBtn = $("deleteBtn");
+  if (deleteBtn) {
+    deleteBtn.addEventListener("click", async () => {
+      if (!confirm(`Delete "${post.title || savedSlug}"? This cannot be undone.`)) return;
+      await api("/api/delete", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ slug: savedSlug }),
+      });
+      toast("Post deleted");
+      showList();
+    });
+  }
+}
+
+document.getElementById("newBtn").addEventListener("click", () => showEditor(null));
+showList();
+</script>
+</body>
+</html>

@@ -5,6 +5,7 @@ import useLenis from "./hooks/useLenis.js";
 const Projects = lazy(() => import('./pages/Projects'))
 const Achievements = lazy(() => import('./pages/Achievements'))
 const Experiences = lazy(() => import('./pages/Experiences'))
+const Blog = lazy(() => import('./pages/Blog'))
 
 const routes = {
   '/projects': Projects,
@@ -25,6 +26,13 @@ function usePath() {
 function App() {
   useLenis()
   const path = usePath()
+  if (path === '/blog' || path.startsWith('/blog/')) {
+    return (
+      <Suspense fallback={null}>
+        <Blog />
+      </Suspense>
+    )
+  }
   const Page = routes[path]
   if (!Page) return <Home />
   return (
