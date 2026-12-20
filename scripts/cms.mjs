@@ -49,7 +49,6 @@ function serializePost(post) {
     `tags: ${post.tags}`,
     `draft: ${post.draft ? "true" : "false"}`,
   ];
-  if (post.cover) lines.push(`cover: ${post.cover}`);
   lines.push("---", "");
   return `${lines.join("\n")}${post.body.trim()}\n`;
 }
@@ -168,7 +167,6 @@ const server = http.createServer(async (req, res) => {
         description: meta.description || "",
         tags: meta.tags || "",
         draft: meta.draft === "true",
-        cover: meta.cover || "",
         body: match ? match[2].replace(/^\r?\n/, "").trim() : raw.trim(),
       });
     }

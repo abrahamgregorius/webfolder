@@ -1235,37 +1235,68 @@ a.pf-page-row:hover {
   border: 1px solid var(--border);
 }
 
-.pa-tabs {
-  display: inline-flex;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  overflow: hidden;
-  margin-left: auto;
-}
-
-.pa-tabs button {
-  font: inherit;
-  border: none;
-  border-radius: 0;
-  padding: 7px 14px;
+.pa-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px;
   background: #fff;
-  cursor: pointer;
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
 }
 
-.pa-tabs button.active {
-  background: var(--foreground);
-  color: #fff;
+.pa-tb {
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  min-width: 32px;
+  padding: 5px 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--background);
+  color: var(--foreground);
+  cursor: pointer;
+  transition: border-color 0.15s var(--ease-out), color 0.15s var(--ease-out);
+}
+
+.pa-tb:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.pa-tb:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.pa-tb-bold {
+  font-weight: 800;
+}
+
+.pa-tb-italic {
+  font-style: italic;
+  font-family: Georgia, serif;
+}
+
+.pa-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
 }
 
 #pa-body {
-  min-height: 420px;
+  min-height: 460px;
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
   font-size: 13px;
   line-height: 1.7;
+  border-radius: 0 0 8px 8px;
 }
 
 .pa-preview {
-  min-height: 420px;
+  min-height: 460px;
+  max-height: 640px;
+  overflow-y: auto;
   padding: 18px 20px;
   background: #fff;
   border: 1px solid var(--border);
@@ -1318,13 +1349,6 @@ a.pf-page-row:hover {
   color: var(--body-secondary);
 }
 
-.pa-cover-preview {
-  margin-top: 8px;
-  max-width: 320px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-}
-
 .pa-actions {
   margin-top: 22px;
 }
@@ -1332,7 +1356,6 @@ a.pf-page-row:hover {
 .pa-search {
   max-width: 320px;
 }
-
 .pa-item {
   display: flex;
   align-items: center;
@@ -1406,6 +1429,15 @@ a.pf-page-row:hover {
 @media (max-width: 600px) {
   .pa-grid {
     grid-template-columns: 1fr;
+  }
+
+  .pa-split {
+    grid-template-columns: 1fr;
+  }
+
+  #pa-body,
+  .pa-preview {
+    min-height: 300px;
   }
 
   .pa-header {

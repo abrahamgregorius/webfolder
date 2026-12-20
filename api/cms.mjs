@@ -73,7 +73,6 @@ export default async function handler(req, res) {
           `description: ${(body.description || "").replace(/\s*\n\s*/g, " ")}`,
           `tags: ${body.tags || ""}`,
           `draft: ${body.draft ? "true" : "false"}`,
-          ...(body.cover ? [`cover: ${body.cover}`] : []),
           "---",
           "",
         ].join("\n");
@@ -232,7 +231,6 @@ function parsePost(raw) {
     description: meta.description || "",
     tags: meta.tags || "",
     draft: meta.draft === "true",
-    cover: meta.cover || "",
     body: match ? match[2].replace(/^\r?\n/, "").trim() : raw.trim(),
   };
 }

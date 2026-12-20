@@ -32,7 +32,6 @@ export const posts = Object.entries(files)
       description: meta.description || "",
       tags: meta.tags ? meta.tags.split(",").map((t) => t.trim()).filter(Boolean) : [],
       draft: meta.draft === "true",
-      cover: meta.cover || "",
       body,
       readingTime: readingTime(body),
     };

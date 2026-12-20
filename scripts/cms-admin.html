@@ -35,7 +35,7 @@
     z-index: 5;
   }
   header h1 { margin: 0; font-size: 16px; font-weight: 600; }
-  main { max-width: 860px; margin: 0 auto; padding: 28px 20px 80px; }
+  main { max-width: 1100px; margin: 0 auto; padding: 28px 20px 80px; }
   button, .btn {
     font: inherit;
     padding: 8px 16px;
@@ -64,7 +64,6 @@
   textarea { resize: vertical; }
   input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
   label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin: 18px 0 6px; }
-  /* list */
   .post-item {
     display: flex;
     align-items: center;
@@ -87,25 +86,53 @@
   }
   .badge.published { background: #e3f0e5; color: #257a35; }
   .empty { color: var(--muted); padding: 40px 0; text-align: center; }
-  /* editor */
-  .editor-top { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; }
-  .slug-hint { font-size: 12px; color: var(--muted); margin-top: 5px; }
+  .slug-hint { font-size: 12px; color: var(--muted); }
   .slug-hint code { background: #fff; padding: 2px 6px; border-radius: 5px; border: 1px solid var(--border); }
   .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .check-row { display: flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 13px; }
   .check-row input { width: auto; }
-  .mode-tabs { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-  .mode-tabs button { border: none; border-radius: 0; padding: 7px 14px; background: #fff; }
-  .mode-tabs button.active { background: var(--fg); color: #fff; }
-  #bodyEditor { min-height: 420px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; line-height: 1.7; }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+  }
+  .tb {
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    min-width: 32px;
+    padding: 5px 9px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--fg);
+    cursor: pointer;
+  }
+  .tb:hover { border-color: var(--accent); color: var(--accent); }
+  .tb-bold { font-weight: 800; }
+  .tb-italic { font-style: italic; font-family: Georgia, serif; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  #bodyEditor {
+    min-height: 460px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    border-radius: 0 0 8px 8px;
+  }
   #preview {
-    min-height: 420px;
+    min-height: 460px;
+    max-height: 640px;
+    overflow-y: auto;
     padding: 18px 20px;
     background: #fff;
     border: 1px solid var(--border);
     border-radius: 8px;
     line-height: 1.75;
-    display: none;
   }
   #preview h1, #preview h2, #preview h3 { margin: 22px 0 8px; }
   #preview h1:first-child, #preview h2:first-child, #preview h3:first-child { margin-top: 0; }
@@ -114,9 +141,6 @@
   #preview p code, #preview li code { background: #f1f1ed; padding: 1px 5px; border-radius: 4px; color: var(--fg); }
   #preview img { max-width: 100%; border-radius: 8px; }
   #preview blockquote { margin: 14px 0; padding-left: 14px; border-left: 2px solid var(--fg); color: var(--muted); }
-  .cover-preview { margin-top: 8px; display: none; }
-  .cover-preview img { max-width: 320px; border-radius: 8px; border: 1px solid var(--border); }
-  /* toast */
   #toast {
     position: fixed;
     bottom: 24px;
@@ -133,6 +157,8 @@
   #toast.show { transform: translateX(-50%) translateY(0); }
   @media (max-width: 600px) {
     .two-col { grid-template-columns: 1fr; }
+    .split { grid-template-columns: 1fr; }
+    #bodyEditor, #preview { min-height: 300px; }
     header { padding: 14px 16px; }
   }
 </style>
@@ -190,13 +216,12 @@ function inline(text) {
     .replace(/\*([^*]+)\*/g, "<em>$1</em>");
 }
 function renderPreview(md) {
-  const blocks = md.split(/(?:\r?\n){2,}/);
   let html = "";
   let inList = null;
   const closeList = () => {
     if (inList) { html += inList === "ul" ? "</ul>" : "</ol>"; inList = null; }
   };
-  for (const raw of blocks) {
+  for (const raw of md.split(/(?:\r?\n){2,}/)) {
     const block = raw.trim();
     if (!block) continue;
     const fence = /^```(\w*)\n([\s\S]*?)```$/.exec(block);
@@ -296,7 +321,7 @@ async function showEditor(slug) {
   state = { view: "editor", slug, dirty: false };
   let post = {
     slug: "", title: "", date: new Date().toISOString().slice(0, 10),
-    description: "", tags: "", draft: false, cover: "", body: "",
+    description: "", tags: "", draft: false, body: "",
   };
   if (slug) {
     try {
@@ -308,15 +333,11 @@ async function showEditor(slug) {
     }
   }
   const savedSlug = post.slug || "";
-  const coverUrl = () => (document.getElementById("cover").value || "").trim();
 
   app.innerHTML = `
-    <div class="editor-top">
+    <div class="row">
       <button id="backBtn">&larr; All posts</button>
-      <div class="mode-tabs" style="margin-left:auto">
-        <button id="tabEdit" class="active">Write</button>
-        <button id="tabPreview">Preview</button>
-      </div>
+      <span class="slug-hint" style="margin-left:auto">URL will be <code id="slugHint"></code></span>
     </div>
 
     <label for="title">Title</label>
@@ -336,27 +357,30 @@ async function showEditor(slug) {
     <label for="description">Description</label>
     <textarea id="description" rows="2" placeholder="Short summary shown on the blog index">${escapeHtml(post.description)}</textarea>
 
-    <label for="cover">Cover image URL <span style="font-weight:400">(optional)</span></label>
-    <div class="row">
-      <input type="text" id="cover" value="${escapeHtml(post.cover)}" placeholder="/blog/my-image.webp" style="flex:1;min-width:220px" />
-      <button id="uploadCoverBtn">Upload</button>
-      <input type="file" id="coverFile" accept="image/*" hidden />
-    </div>
-    <div class="cover-preview" id="coverPreview"><img alt="Cover preview" /></div>
-
     <div class="check-row">
       <input type="checkbox" id="draft" ${post.draft ? "checked" : ""} />
       <label for="draft" style="margin:0">Draft (hidden from the live blog)</label>
     </div>
 
     <label for="bodyEditor">Body (markdown)</label>
-    <div class="row" style="margin:-2px 0 8px">
-      <button id="insertImageBtn">Insert image</button>
+    <div class="toolbar">
+      <button type="button" class="tb tb-bold" title="Bold" data-md="bold">B</button>
+      <button type="button" class="tb tb-italic" title="Italic" data-md="italic">I</button>
+      <button type="button" class="tb" title="Heading" data-md="h2">H2</button>
+      <button type="button" class="tb" title="Subheading" data-md="h3">H3</button>
+      <button type="button" class="tb" title="Quote" data-md="quote">❝</button>
+      <button type="button" class="tb" title="Bullet list" data-md="ul">• List</button>
+      <button type="button" class="tb" title="Numbered list" data-md="ol">1. List</button>
+      <button type="button" class="tb" title="Inline code" data-md="code">&lt;/&gt;</button>
+      <button type="button" class="tb" title="Code block" data-md="block">Block</button>
+      <button type="button" class="tb" title="Link" data-md="link">Link</button>
+      <button type="button" class="tb" title="Insert image" data-md="image">Image</button>
       <input type="file" id="bodyFile" accept="image/*" hidden />
-      <span class="slug-hint">URL will be <code id="slugHint"></code></span>
     </div>
-    <textarea id="bodyEditor" placeholder="Write your post in markdown...">${escapeHtml(post.body)}</textarea>
-    <div id="preview"></div>
+    <div class="split">
+      <textarea id="bodyEditor" placeholder="Write your post in markdown...">${escapeHtml(post.body)}</textarea>
+      <div id="preview" aria-hidden="true"></div>
+    </div>
 
     <div class="row" style="margin-top:22px">
       <button class="primary" id="saveBtn">${slug ? "Save" : "Create post"}</button>
@@ -366,9 +390,11 @@ async function showEditor(slug) {
   `;
 
   const $ = (id) => document.getElementById(id);
+  const field = $("bodyEditor");
+  const hint = $("slugHint");
   const updateSlugHint = () => {
     const value = $("title").value.trim();
-    $("slugHint").textContent = "/blog/" + (
+    hint.textContent = "/blog/" + (
       savedSlug && value === post.title ? savedSlug
         : value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "untitled"
     );
@@ -381,78 +407,98 @@ async function showEditor(slug) {
       $("dirtyHint").textContent = "Unsaved changes";
     }
   };
-  ["title", "date", "tags", "description", "cover", "bodyEditor", "draft"].forEach((id) =>
+  ["title", "date", "tags", "description", "draft"].forEach((id) =>
     $(id).addEventListener("input", () => {
       markDirty();
       if (id === "title") updateSlugHint();
-      if (id === "cover") updateCoverPreview();
     })
   );
+  field.addEventListener("input", () => {
+    markDirty();
+    $("preview").innerHTML = renderPreview(field.value);
+  });
 
-  function updateCoverPreview() {
-    const url = coverUrl();
-    const box = $("coverPreview");
-    if (url) {
-      box.style.display = "block";
-      box.querySelector("img").src = url;
-    } else {
-      box.style.display = "none";
-    }
+  /* --- toolbar --- */
+  function surround(before, after = before, placeholder = "text") {
+    const start = field.selectionStart;
+    const end = field.selectionEnd;
+    const selected = field.value.slice(start, end) || placeholder;
+    field.value = field.value.slice(0, start) + before + selected + after + field.value.slice(end);
+    markDirty();
+    field.focus();
+    field.setSelectionRange(start + before.length, start + before.length + selected.length);
+    $("preview").innerHTML = renderPreview(field.value);
   }
-  updateCoverPreview();
 
-  function uploadImage(file, after) {
+  function prefixLines(kind) {
+    const start = field.selectionStart;
+    const end = field.selectionEnd;
+    const lineStart = field.value.lastIndexOf("\n", start - 1) + 1;
+    const rest = field.value.indexOf("\n", end);
+    const lineEnd = rest === -1 ? field.value.length : rest;
+    const block = field.value.slice(lineStart, lineEnd);
+    const updated = block
+      .split("\n")
+      .map((line, index) => {
+        if (kind === "code") return "    " + line;
+        const prefix = kind === "ol" ? `${index + 1}. ` : kind === "ul" ? "- " : `${kind} `;
+        const bare = kind === "ul" && line.startsWith("- ")
+          ? line.slice(2)
+          : kind === "ol" && /^\d+[.)]\s/.test(line)
+            ? line.replace(/^\d+[.)]\s/, "")
+            : line;
+        return prefix + bare;
+      })
+      .join("\n");
+    field.value = field.value.slice(0, lineStart) + updated + field.value.slice(lineEnd);
+    markDirty();
+    field.focus();
+    const caret = lineStart + updated.length;
+    field.setSelectionRange(caret, caret);
+    $("preview").innerHTML = renderPreview(field.value);
+  }
+
+  function insertAtCursor(text) {
+    const cursor = field.selectionStart ?? field.value.length;
+    field.value = field.value.slice(0, cursor) + text + field.value.slice(cursor);
+    markDirty();
+    field.focus();
+    field.setSelectionRange(cursor + text.length, cursor + text.length);
+    $("preview").innerHTML = renderPreview(field.value);
+  }
+
+  document.querySelectorAll(".tb").forEach((btn) => {
+    btn.addEventListener("mousedown", (e) => e.preventDefault());
+    btn.addEventListener("click", () => {
+      const kind = btn.dataset.md;
+      if (kind === "bold") surround("**", "**", "bold text");
+      else if (kind === "italic") surround("*", "*", "italic text");
+      else if (kind === "h2") prefixLines("##");
+      else if (kind === "h3") prefixLines("###");
+      else if (kind === "quote") prefixLines(">");
+      else if (kind === "ul") prefixLines("ul");
+      else if (kind === "ol") prefixLines("ol");
+      else if (kind === "code") surround("`", "`", "code");
+      else if (kind === "block") surround("\n```\n", "\n```\n", "code block");
+      else if (kind === "link") surround("[", "](https://)", "link text");
+      else if (kind === "image") $("bodyFile").click();
+    });
+  });
+
+  $("bodyFile").addEventListener("change", (event) => {
+    if (!event.target.files[0]) return;
     const data = new FormData();
-    data.append("file", file);
+    data.append("file", event.target.files[0]);
     toast("Uploading...");
     api("/api/upload", { method: "POST", body: data })
       .then((result) => {
         toast(`Uploaded: ${result.url}`);
-        after(result.url);
+        insertAtCursor(`\n![${event.target.files[0].name.replace(/\.[^.]+$/, "")}](${result.url})\n`);
       })
       .catch((error) => toast(`Upload failed: ${error.message}`));
-  }
-
-  $("uploadCoverBtn").addEventListener("click", () => $("coverFile").click());
-  $("coverFile").addEventListener("change", (event) => {
-    if (event.target.files[0]) {
-      uploadImage(event.target.files[0], (url) => {
-        $("cover").value = url;
-        updateCoverPreview();
-        markDirty();
-      });
-    }
   });
 
-  $("insertImageBtn").addEventListener("click", () => $("bodyFile").click());
-  $("bodyFile").addEventListener("change", (event) => {
-    if (!event.target.files[0]) return;
-    uploadImage(event.target.files[0], (url) => {
-      const field = $("bodyEditor");
-      const cursor = field.selectionStart || field.value.length;
-      const name = event.target.files[0].name.replace(/\.[^.]+$/, "");
-      const snippet = `\n![${name}](${url})\n`;
-      field.value = field.value.slice(0, cursor) + snippet + field.value.slice(cursor);
-      markDirty();
-      if ($("tabPreview").classList.contains("active")) {
-        $("preview").innerHTML = renderPreview(field.value);
-      }
-    });
-  });
-
-  $("tabEdit").addEventListener("click", () => {
-    $("tabEdit").classList.add("active");
-    $("tabPreview").classList.remove("active");
-    $("bodyEditor").style.display = "block";
-    $("preview").style.display = "none";
-  });
-  $("tabPreview").addEventListener("click", () => {
-    $("tabPreview").classList.add("active");
-    $("tabEdit").classList.remove("active");
-    $("preview").style.display = "block";
-    $("bodyEditor").style.display = "none";
-    $("preview").innerHTML = renderPreview($("bodyEditor").value);
-  });
+  $("preview").innerHTML = renderPreview(field.value);
 
   $("backBtn").addEventListener("click", () => {
     if (state.dirty && !confirm("Discard unsaved changes?")) return;
@@ -469,8 +515,7 @@ async function showEditor(slug) {
       description: $("description").value.trim(),
       tags: $("tags").value.trim(),
       draft: $("draft").checked,
-      cover: coverUrl(),
-      body: $("bodyEditor").value,
+      body: field.value,
     };
     try {
       const result = await api("/api/save", {

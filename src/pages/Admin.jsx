@@ -151,14 +151,11 @@ function Editor({ apiKey, initial, onBack, onSaved }) {
   const [description, setDescription] = useState(initial?.description || "");
   const [tags, setTags] = useState(initial?.tags || "");
   const [draft, setDraft] = useState(initial?.draft || false);
-  const [cover, setCover] = useState(initial?.cover || "");
   const [body, setBody] = useState(initial?.body || "");
-  const [previewing, setPreviewing] = useState(false);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const [dirty, setDirty] = useState(false);
   const bodyRef = useRef(null);
-  const coverFileRef = useRef(null);
   const bodyFileRef = useRef(null);
 
   useEffect(() => {
@@ -173,8 +170,64 @@ function Editor({ apiKey, initial, onBack, onSaved }) {
   const touch = () => setDirty(true);
   const slug = savedSlug && title === (initial?.title || "") ? savedSlug : slugifyText(title);
 
-  async function upload(file, after) {
+  /* --- toolbar helpers --- */
+  function surround(before, after = before, placeholder = "text") {
+    const field = bodyRef.current;
+    const start = field.selectionStart;
+    const end = field.selectionEnd;
+    const selected = body.slice(start, end) || placeholder;
+    setBody(body.slice(0, start) + before + selected + after + body.slice(end));
+    touch();
+    requestAnimationFrame(() => {
+      field.focus();
+      field.setSelectionRange(start + before.length, start + before.length + selected.length);
+    });
+  }
+
+  function prefixLines(kind) {
+    const field = bodyRef.current;
+    const start = field.selectionStart;
+    const end = field.selectionEnd;
+    const lineStart = body.lastIndexOf("\n", start - 1) + 1;
+    const rest = body.indexOf("\n", end);
+    const lineEnd = rest === -1 ? body.length : rest;
+    const block = body.slice(lineStart, lineEnd);
+    const updated = block
+      .split("\n")
+      .map((line, index) => {
+        if (kind === "code") return "    " + line;
+        const prefix = kind === "ol" ? `${index + 1}. ` : kind === "ul" ? "- " : `${kind} `;
+        const bare = kind === "ul" && line.startsWith("- ")
+          ? line.slice(2)
+          : kind === "ol" && /^\d+[.)]\s/.test(line)
+            ? line.replace(/^\d+[.)]\s/, "")
+            : line;
+        return prefix + bare;
+      })
+      .join("\n");
+    setBody(body.slice(0, lineStart) + updated + body.slice(lineEnd));
+    touch();
+    requestAnimationFrame(() => {
+      field.focus();
+      const caret = lineStart + updated.length;
+      field.setSelectionRange(caret, caret);
+    });
+  }
+
+  function insertAtCursor(text) {
+    const field = bodyRef.current;
+    const cursor = field?.selectionStart ?? body.length;
+    setBody(body.slice(0, cursor) + text + body.slice(cursor));
+    touch();
+    requestAnimationFrame(() => {
+      field.focus();
+      field.setSelectionRange(cursor + text.length, cursor + text.length);
+    });
+  }
+
+  async function upload(file) {
     setBusy(true);
+    flash("Uploading...");
     try {
       const data = await fileToBase64(file);
       const result = await api(apiKey, "upload", {
@@ -182,7 +235,7 @@ function Editor({ apiKey, initial, onBack, onSaved }) {
         body: JSON.stringify({ name: file.name, data }),
       });
       flash(`Uploaded. Live after deploy: ${result.url}`);
-      after(result.url);
+      insertAtCursor(`\n![${file.name.replace(/\.[^.]+$/, "")}](${result.url})\n`);
     } catch (error) {
       flash(`Upload failed: ${error.message}`);
     } finally {
@@ -203,7 +256,6 @@ function Editor({ apiKey, initial, onBack, onSaved }) {
           description,
           tags,
           draft,
-          cover,
           body,
         }),
       });
@@ -232,20 +284,26 @@ function Editor({ apiKey, initial, onBack, onSaved }) {
     }
   }
 
+  const toolbarButtons = [
+    { label: "B", title: "Bold", className: "pa-tb-bold", run: () => surround("**", "**", "bold text") },
+    { label: "I", title: "Italic", className: "pa-tb-italic", run: () => surround("*", "*", "italic text") },
+    { label: "H2", title: "Heading", className: "", run: () => prefixLines("##") },
+    { label: "H3", title: "Subheading", className: "", run: () => prefixLines("###") },
+    { label: "❝", title: "Quote", className: "", run: () => prefixLines(">") },
+    { label: "• List", title: "Bullet list", className: "", run: () => prefixLines("ul") },
+    { label: "1. List", title: "Numbered list", className: "", run: () => prefixLines("ol") },
+    { label: "</>", title: "Inline code", className: "", run: () => surround("`", "`", "code") },
+    { label: "Block", title: "Code block", className: "", run: () => surround("\n```\n", "\n```\n", "code block") },
+    { label: "Link", title: "Link", className: "", run: () => surround("[", "](https://)", "link text") },
+  ];
+
   return (
     <div className="pa-editor">
       <div className="pa-top">
         <button className="pa-btn" onClick={() => (dirty && !window.confirm("Discard unsaved changes?") ? null : onBack())}>
           &larr; All posts
         </button>
-        <div className="pa-tabs">
-          <button className={!previewing ? "active" : ""} onClick={() => setPreviewing(false)}>
-            Write
-          </button>
-          <button className={previewing ? "active" : ""} onClick={() => setPreviewing(true)}>
-            Preview
-          </button>
-        </div>
+        <span className="pa-hint">URL will be <code>/blog/{slug || "untitled"}</code></span>
       </div>
 
       <label className="pa-label" htmlFor="pa-title">Title</label>
@@ -270,44 +328,33 @@ function Editor({ apiKey, initial, onBack, onSaved }) {
         placeholder="Short summary shown on the blog index"
         onChange={(e) => { setDescription(e.target.value); touch(); }} />
 
-      <label className="pa-label" htmlFor="pa-cover">Cover image URL (optional)</label>
-      <div className="pa-row">
-        <input id="pa-cover" type="text" value={cover} placeholder="/blog/my-image.webp"
-          onChange={(e) => { setCover(e.target.value); touch(); }} />
-        <button className="pa-btn" onClick={() => coverFileRef.current?.click()}>Upload</button>
-        <input ref={coverFileRef} type="file" accept="image/*" hidden
-          onChange={(e) => e.target.files[0] && upload(e.target.files[0], (url) => { setCover(url); })} />
-      </div>
-      {cover ? <img className="pa-cover-preview" src={cover} alt="Cover preview" /> : null}
-
       <div className="pa-check">
         <input id="pa-draft" type="checkbox" checked={draft}
           onChange={(e) => { setDraft(e.target.checked); touch(); }} />
         <label htmlFor="pa-draft">Draft (hidden from the live blog)</label>
       </div>
 
-      <label className="pa-label">Body (markdown)</label>
-      <div className="pa-row">
-        <button className="pa-btn" onClick={() => bodyFileRef.current?.click()}>Insert image</button>
+      <label className="pa-label" htmlFor="pa-body">Body (markdown)</label>
+      <div className="pa-toolbar">
+        {toolbarButtons.map((btn) => (
+          <button key={btn.label} type="button" title={btn.title}
+            className={`pa-tb ${btn.className}`} onMouseDown={(e) => e.preventDefault()} onClick={btn.run}>
+            {btn.label}
+          </button>
+        ))}
+        <button type="button" title="Insert image" className="pa-tb" disabled={busy}
+          onMouseDown={(e) => e.preventDefault()} onClick={() => bodyFileRef.current?.click()}>
+          Image
+        </button>
         <input ref={bodyFileRef} type="file" accept="image/*" hidden
-          onChange={(e) => {
-            if (!e.target.files[0]) return;
-            const file = e.target.files[0];
-            upload(file, (url) => {
-              const field = bodyRef.current;
-              const cursor = field?.selectionStart ?? body.length;
-              const snippet = `\n![${file.name.replace(/\.[^.]+$/, "")}](${url})\n`;
-              setBody(body.slice(0, cursor) + snippet + body.slice(cursor));
-            });
-          }} />
-        <span className="pa-hint">URL will be <code>/blog/{slug || "untitled"}</code></span>
+          onChange={(e) => e.target.files[0] && upload(e.target.files[0])} />
       </div>
-      {previewing ? (
-        <div className="pa-preview" dangerouslySetInnerHTML={{ __html: renderPreview(body) }} />
-      ) : (
+      <div className="pa-split">
         <textarea ref={bodyRef} id="pa-body" value={body} placeholder="Write your post in markdown..."
           onChange={(e) => { setBody(e.target.value); touch(); }} />
-      )}
+        <div className="pa-preview" aria-hidden="true"
+          dangerouslySetInnerHTML={{ __html: renderPreview(body) }} />
+      </div>
 
       <div className="pa-row pa-actions">
         <button className="pa-btn pa-primary" disabled={busy} onClick={save}>

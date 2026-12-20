@@ -91,9 +91,6 @@ function BlogPost({ slug }) {
           <span>{post.readingTime} min read</span>
         </div>
       </header>
-      {post.cover ? (
-        <img className="pf-post-cover" src={post.cover} alt="" loading="eager" />
-      ) : null}
       <div
         className="pf-post-body"
         dangerouslySetInnerHTML={{ __html: renderMarkdown(post.body) }}
