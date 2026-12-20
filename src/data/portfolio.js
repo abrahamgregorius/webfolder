@@ -137,11 +137,21 @@ export const experience = [
   {
     organization: "PT Solusi Intek Indonesia",
     role: "Software Developer",
-    period: "Oct 2022 — Mar 2023",
+    period: "Oct 2022 — Mar 2023 (6 months)",
     details: [
-      "Programming and debugging software.",
-      "Collaborating with developers and managers.",
-      "Conducting project analysis and breakdown.",
+      "Engineered a Python-based mobile device farm orchestration system utilizing Android Debug Bridge (ADB) to concurrently automate workflows across 50+ physical Android devices and multiple messaging instances (WhatsApp, WhatsApp Business, Telegram, and custom client builds).",
+      "Built automated telecommunication intelligence modules capable of resolving International Mobile Subscriber Identity (IMSI) records into actionable MSISDN phone numbers and device telemetry, accelerating data correlation workflows by 80%.",
+      "Implemented asynchronous ADB command queuing, UI element parsing, and automated session recovery, boosting parallel execution throughput by 3.5x while maintaining 98%+ uptime during continuous batch operations."
+    ],
+  },
+  {
+    organization: "PT WebHozz Media",
+    role: "Part-time IT Trainer",
+    period: "Mar 2024 - Dec 2025",
+    details: [
+      "Delivered individualized technical mentorship and troubleshooting support to trainees, helping them understand complex web development concepts and practical implementation.",
+      "Designed and developed structured lesson plans, technical curricula, and hands-on training materials covering modern web development technologies.",
+      "Evaluated trainee performance through practical assessments, providing actionable feedback to strengthen their technical proficiency and problem-solving skills."
     ],
   },
 ];
