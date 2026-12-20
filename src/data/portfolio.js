@@ -18,7 +18,7 @@ export const projects = {
     {
       name: "LaperBang",
       description:
-        "iOS street-food ordering app — discover nearby vendors on a map, a proxy runner delivers your order.",
+        "iOS street-food ordering app | discover nearby vendors on a map, a proxy runner delivers your order.",
       category: "Product",
       link: "https://github.com/abrahamgregorius/laperbang_swift",
     },
@@ -32,7 +32,7 @@ export const projects = {
     {
       name: "TBNow",
       description:
-        "AI-powered tuberculosis diagnosis app for healthcare workers — clinical chat, records, X-ray analysis.",
+        "AI-powered tuberculosis diagnosis app for healthcare workers | clinical chat, records, X-ray analysis.",
       category: "Project",
       link: "https://github.com/abrahamgregorius/tbnow",
     },
@@ -52,7 +52,7 @@ export const projects = {
     {
       name: "PathWise Atlas",
       description:
-        "Compares 10 countries for studying, working, and settling abroad — jobs, tuition, visas, living costs.",
+        "Compares 10 countries for studying, working, and settling abroad | jobs, tuition, visas, living costs.",
       category: "Project",
       link: "https://github.com/abrahamgregorius/pathwise",
     },
@@ -88,7 +88,7 @@ export const experience = [
   {
     organization: "Spearhead (AG Software Services)",
     role: "Founder and Lead Software Developer",
-    period: "Aug 2023 — Present",
+    period: "Aug 2023 | Present",
     details: [
       "Founded a software and IT consulting studio serving domestic and international clients (incl. PT Laisindo Anugerah Jaya Abadi and PT Fortrust Education International), handling acquisition, negotiation, and stakeholder management.",
       "Architect, build, and deploy production-ready corporate websites and full-stack web apps for 10+ projects, owning the full lifecycle from requirements to maintenance.",
@@ -98,7 +98,7 @@ export const experience = [
   {
     organization: "UREEKA BINUS University",
     role: "Chairman",
-    period: "Feb 2026 — Present",
+    period: "Feb 2026 | Present",
     details: [
       "Leading a 180+ member competitive software engineering community.",
       "Overseeing five divisions: Training & Courses, Software Development, Branding & Creative, PR & Partnership, and Human Resources.",
@@ -107,7 +107,7 @@ export const experience = [
   {
     organization: "Eventber Pte. Ltd. (Singapore)",
     role: "Fullstack Developer",
-    period: "Mar 2025 — Jul 2025 · Remote",
+    period: "Mar 2025 | Jul 2025 · Remote",
     details: [
       "Led initial full-stack development of Phonw, a secondhand electronics marketplace across Singapore, Malaysia, and Indonesia, using Laravel, Next.js, and Node.js.",
       "Advised the CEO directly on architecture, tech stack, and phased roadmap, accelerating MVP launch readiness by 40%.",
@@ -117,7 +117,7 @@ export const experience = [
   {
     organization: "Dinas Pendidikan Provinsi Jawa Barat",
     role: "Frontend Developer",
-    period: "May 2024 — Nov 2024 · Contract",
+    period: "May 2024 | Nov 2024 · Contract",
     details: [
       "Modernized the JFLS and Beasiswa Afirmasi scholarship portals using Next.js, TypeScript, and Vuexy, serving 50,000+ applicants across West Java.",
       "Replaced legacy data fetching with Alova.js (caching, deduplication, type-safe REST integration), cutting redundant network payloads by 40% and page load times by 35%.",
@@ -127,7 +127,7 @@ export const experience = [
   {
     organization: "PT TenizenCode Indonesia",
     role: "Lead Software Developer",
-    period: "Jan 2024 — Jun 2024",
+    period: "Jan 2024 | Jun 2024",
     details: [
       "Led architecture and development of a cashless canteen and school mini-bank ecosystem for 700+ students and staff, delivering 100% of core modules on schedule.",
       "Built a self-service student dashboard for cashless payments, balance tracking, and canteen pickup or classroom delivery, cutting peak queue times by 60% and raising daily cashless transactions by 75%.",
@@ -137,7 +137,7 @@ export const experience = [
   {
     organization: "PT Solusi Intek Indonesia",
     role: "Software Developer",
-    period: "Oct 2022 — Mar 2023 (6 months)",
+    period: "Oct 2022 | Mar 2023 (6 months)",
     details: [
       "Engineered a Python-based mobile device farm orchestration system utilizing Android Debug Bridge (ADB) to concurrently automate workflows across 50+ physical Android devices and multiple messaging instances (WhatsApp, WhatsApp Business, Telegram, and custom client builds).",
       "Built automated telecommunication intelligence modules capable of resolving International Mobile Subscriber Identity (IMSI) records into actionable MSISDN phone numbers and device telemetry, accelerating data correlation workflows by 80%.",
@@ -160,62 +160,62 @@ export const achievementGroups = [
   {
     year: "2026",
     items: [
-      { name: "1st Place Winner — Garuda Hacks 7.0, Agriculture & Food Systems", recognition: "Competition" },
-      { name: "1st Place Winner — International Science and Innovation Fair, Technology", recognition: "Competition" },
-      { name: "1st Place Winner — IPB Mathematical Challenge, Infographic Category", recognition: "Competition" },
-      { name: "Excellence Award — BRICS Industrial Innovation Contest, Low-Altitude Technology", recognition: "Competition" },
-      { name: "3rd Place Winner — Techsprint Innovation Cup, Business Model Canvas Category", recognition: "Competition" },
-      { name: "2nd Place Winner — HackHit, Web Development", recognition: "Competition" },
-      { name: "2nd Ranked Finalist — Compfest UI, BizzIT Business IT Case", recognition: "Competition" },
-      { name: "Mentor of the Silver Medalist & 2nd Place Winner — LKS Nasional, Web Technologies", recognition: "Mentorship" },
-      { name: "Mentor of the 1st Place Winner — LKS Provinsi DKI Jakarta, Web Technologies", recognition: "Mentorship" },
-      { name: "Mentor of the 1st Place Winner — LKS Wilayah Jakarta Timur 2, Web Technologies", recognition: "Mentorship" },
-      { name: "Mentor of the 3rd Place Winner — LKS Wilayah Jakarta Timur 2, Web Technologies", recognition: "Mentorship" },
+      { name: "1st Place Winner | Garuda Hacks 7.0, Agriculture & Food Systems", recognition: "Competition" },
+      { name: "1st Place Winner | International Science and Innovation Fair, Technology", recognition: "Competition" },
+      { name: "1st Place Winner | IPB Mathematical Challenge, Infographic Category", recognition: "Competition" },
+      { name: "Excellence Award | BRICS Industrial Innovation Contest, Low-Altitude Technology", recognition: "Competition" },
+      { name: "3rd Place Winner | Techsprint Innovation Cup, Business Model Canvas Category", recognition: "Competition" },
+      { name: "2nd Place Winner | HackHit, Web Development", recognition: "Competition" },
+      { name: "2nd Ranked Finalist | Compfest UI, BizzIT Business IT Case", recognition: "Competition" },
+      { name: "Mentor of the Silver Medalist & 2nd Place Winner | LKS Nasional, Web Technologies", recognition: "Mentorship" },
+      { name: "Mentor of the 1st Place Winner | LKS Provinsi DKI Jakarta, Web Technologies", recognition: "Mentorship" },
+      { name: "Mentor of the 1st Place Winner | LKS Wilayah Jakarta Timur 2, Web Technologies", recognition: "Mentorship" },
+      { name: "Mentor of the 3rd Place Winner | LKS Wilayah Jakarta Timur 2, Web Technologies", recognition: "Mentorship" },
     ],
   },
   {
     year: "2025",
     items: [
-      { name: "BINUS University Star Tech Scholarship Awardee — top 0.03% (1 of 5 among 20,000+ students)", recognition: "Scholarship" },
-      { name: "1st Place Winner — Google Developer Group on Campus BwAI Hackathon", recognition: "Competition" },
-      { name: "Top 6 — Compsphere Hackathon 2025, President University", recognition: "Competition" },
-      { name: "Mentor of the Gold Medalist & 1st Place Winner — LKS Nasional, Web Technologies", recognition: "Mentorship" },
-      { name: "Mentor of the 2nd Place Winner — LKS Wilayah Jakarta Timur 2, Web Technologies", recognition: "Mentorship" },
+      { name: "BINUS University Star Tech Scholarship Awardee | top 0.03% (1 of 5 among 20,000+ students)", recognition: "Scholarship" },
+      { name: "1st Place Winner | Google Developer Group on Campus BwAI Hackathon", recognition: "Competition" },
+      { name: "Top 6 | Compsphere Hackathon 2025, President University", recognition: "Competition" },
+      { name: "Mentor of the Gold Medalist & 1st Place Winner | LKS Nasional, Web Technologies", recognition: "Mentorship" },
+      { name: "Mentor of the 2nd Place Winner | LKS Wilayah Jakarta Timur 2, Web Technologies", recognition: "Mentorship" },
     ],
   },
   {
     year: "2024",
     items: [
-      { name: "BINUS University Widia Scholarship Awardee — Fully Funded Undergraduate, top 0.1% (1 of 9 among 10,000+ students)", recognition: "Scholarship" },
-      { name: "1st Place Winner — Universitas Nasional FTKI Confest, Koding Cepat Competition", recognition: "Competition" },
-      { name: "Mentor of the 5th Place National Winner — LKS Nasional, Web Technologies", recognition: "Mentorship" },
-      { name: "Mentor of the 2nd Place Winner — LKS Wilayah Jakarta Timur 2, Web Technologies", recognition: "Mentorship" },
+      { name: "BINUS University Widia Scholarship Awardee | Fully Funded Undergraduate, top 0.1% (1 of 9 among 10,000+ students)", recognition: "Scholarship" },
+      { name: "1st Place Winner | Universitas Nasional FTKI Confest, Koding Cepat Competition", recognition: "Competition" },
+      { name: "Mentor of the 5th Place National Winner | LKS Nasional, Web Technologies", recognition: "Mentorship" },
+      { name: "Mentor of the 2nd Place Winner | LKS Wilayah Jakarta Timur 2, Web Technologies", recognition: "Mentorship" },
     ],
   },
   {
     year: "2023",
     items: [
-      { name: "Winner — Best Overall & Best Backend Categories, Ayo Bisa Indonesia Competition", recognition: "Competition" },
-      { name: "Bronze Medalist — LKS Nasional, Web Technologies", recognition: "Competition" },
-      { name: "1st Place Winner — LKS Provinsi DKI Jakarta, Web Technologies", recognition: "Competition" },
-      { name: "1st Place Winner — LKS Wilayah Jakarta Timur 2, Web Technologies", recognition: "Competition" },
+      { name: "Winner | Best Overall & Best Backend Categories, Ayo Bisa Indonesia Competition", recognition: "Competition" },
+      { name: "Bronze Medalist | LKS Nasional, Web Technologies", recognition: "Competition" },
+      { name: "1st Place Winner | LKS Provinsi DKI Jakarta, Web Technologies", recognition: "Competition" },
+      { name: "1st Place Winner | LKS Wilayah Jakarta Timur 2, Web Technologies", recognition: "Competition" },
     ],
   },
   {
     year: "2022",
     items: [
-      { name: "3rd Place Winner — LKS Wilayah Jakarta Timur 2, Web Technologies", recognition: "Competition" },
+      { name: "3rd Place Winner | LKS Wilayah Jakarta Timur 2, Web Technologies", recognition: "Competition" },
     ],
   },
 ];
 
 export const homeAchievements = [
-  { name: "1st Place Winner — Garuda Hacks 7.0, Agriculture & Food Systems", year: "2026" },
-  { name: "1st Place Winner — International Science and Innovation Fair, Technology", year: "2026" },
-  { name: "1st Place Winner — IPB Mathematical Challenge, Infographic Category", year: "2026" },
-  { name: "BINUS University Widia Scholarship Awardee — Fully Funded Undergraduate, top 0.1% (1 of 9 among 10,000+ students)", year: "2024" },
-  { name: "BINUS University Star Tech Scholarship Awardee — top 0.03% (1 of 5 among 20,000+ students)", year: "2025" },
-  { name: "Bronze Medalist — LKS Nasional, Web Technologies", year: "2023" },
+  { name: "1st Place Winner | Garuda Hacks 7.0, Agriculture & Food Systems", year: "2026" },
+  { name: "1st Place Winner | International Science and Innovation Fair, Technology", year: "2026" },
+  { name: "1st Place Winner | IPB Mathematical Challenge, Infographic Category", year: "2026" },
+  { name: "BINUS University Widia Scholarship Awardee | Fully Funded Undergraduate, top 0.1% (1 of 9 among 10,000+ students)", year: "2024" },
+  { name: "BINUS University Star Tech Scholarship Awardee | top 0.03% (1 of 5 among 20,000+ students)", year: "2025" },
+  { name: "Bronze Medalist | LKS Nasional, Web Technologies", year: "2023" },
 ];
 
 export const moreAchievementCount =
@@ -225,13 +225,13 @@ export const moreAchievementCount =
 export const education = [
   {
     institution: "Bina Nusantara University",
-    period: "2024 — Present",
+    period: "2024 | Present",
     detail:
-      "Bachelor's Degree, Computer Science — Concentration: Intelligent Systems (Artificial Intelligence) · GPA 3.78 · S-Class Member (Excellence Class Program)",
+      "Bachelor's Degree, Computer Science | Concentration: Intelligent Systems (Artificial Intelligence) · GPA 3.78 · S-Class Member (Excellence Class Program)",
   },
   {
     institution: "SMK Negeri 10 Jakarta",
-    period: "2021 — 2024",
+    period: "2021 | 2024",
     detail:
       "Senior Vocational High School, Software Engineering · Second-Best Graduate · Highest TOEIC Score (935)",
   },

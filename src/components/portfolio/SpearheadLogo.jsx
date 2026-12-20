@@ -1,4 +1,4 @@
-// Spearhead logo lockup, per spearhead-logo.md — mark + wordmark,
+// Spearhead logo lockup, per spearhead-logo.md | mark + wordmark,
 // wordmark sized at 15/22 of the mark to keep the spec's proportions.
 export default function SpearheadLogo({ size = 22, wordmark = "spearhead" }) {
   return (

@@ -1,6 +1,6 @@
 import { profile } from "../../data/portfolio.js";
 
-// Only real destinations — the spec forbids dead links.
+// Only real destinations | the spec forbids dead links.
 const columns = [
   {
     heading: "Projects",

@@ -22,7 +22,7 @@ export default function Achievements() {
                   {item.name}
                   <span className="pf-achievement-recognition">
                     {" "}
-                    — {item.recognition}
+                    | {item.recognition}
                   </span>
                 </div>
               </div>
