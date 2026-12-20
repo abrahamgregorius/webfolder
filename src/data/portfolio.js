@@ -96,6 +96,15 @@ export const experience = [
     ],
   },
   {
+    organization: "UREEKA BINUS University",
+    role: "Chairman",
+    period: "Feb 2026 — Present",
+    details: [
+      "Leading a 180+ member competitive software engineering community.",
+      "Overseeing five divisions: Training & Courses, Software Development, Branding & Creative, PR & Partnership, and Human Resources.",
+    ],
+  },
+  {
     organization: "Eventber Pte. Ltd. (Singapore)",
     role: "Fullstack Developer",
     period: "Mar 2025 — Jul 2025 · Remote",
@@ -123,15 +132,6 @@ export const experience = [
       "Led architecture and development of a cashless canteen and school mini-bank ecosystem for 700+ students and staff, delivering 100% of core modules on schedule.",
       "Built a self-service student dashboard for cashless payments, balance tracking, and canteen pickup or classroom delivery, cutting peak queue times by 60% and raising daily cashless transactions by 75%.",
       "Automated inventory deduction and cashier workflows across multiple canteen tenants, reducing stock discrepancies by 40% and speeding up order processing 3x.",
-    ],
-  },
-  {
-    organization: "UREEKA BINUS University",
-    role: "Chairman",
-    period: "Feb 2026 — Present",
-    details: [
-      "Leading a 180+ member competitive software engineering community.",
-      "Overseeing five divisions: Training & Courses, Software Development, Branding & Creative, PR & Partnership, and Human Resources.",
     ],
   },
 ];
