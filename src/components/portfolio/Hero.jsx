@@ -5,14 +5,11 @@ export default function Hero() {
     <section className="pf-hero" style={{ borderTop: "none" }}>
       <div>
         <h1>
-          Building software.
-          <br />
-          Exploring what&rsquo;s next.
+          Hi <span aria-hidden="true">👋</span>, I&rsquo;m Abraham.
         </h1>
         <p className="pf-hero-description">
-          I&rsquo;m Abraham, a software engineer and product builder interested
-          in applied AI, thoughtful engineering, and turning ideas into useful
-          products.
+          A software engineer and product builder interested in applied AI,
+          thoughtful engineering, and turning ideas into useful products.
         </p>
         <div className="pf-socials">
           <a href={profile.github} target="_blank" rel="noopener noreferrer">
