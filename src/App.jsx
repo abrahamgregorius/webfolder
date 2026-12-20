@@ -1,5 +1,6 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
-import Home from './pages/Home'
+import { lazy, Suspense, useEffect, useState } from "react";
+import Home from "./pages/Home";
+import useLenis from "./hooks/useLenis.js";
 
 const Projects = lazy(() => import('./pages/Projects'))
 const Achievements = lazy(() => import('./pages/Achievements'))
@@ -22,6 +23,7 @@ function usePath() {
 }
 
 function App() {
+  useLenis()
   const path = usePath()
   const Page = routes[path]
   if (!Page) return <Home />
