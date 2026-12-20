@@ -273,8 +273,8 @@ html.lenis {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 7px 40%;
-  transform: scale(1.5);
+  object-position: 6px 40%;
+  transform: scale(1.4);
   display: block;
 }
 
